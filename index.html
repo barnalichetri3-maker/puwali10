@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#ffc0cb; /* baby pink */
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+.container{
+  max-width:420px;
+  padding:20px;
+  z-index:10;
+}
+
+h1{
+  color:#d6006e;
+  font-size:28px;
+}
+
+button{
+  padding:14px 24px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:15px;
+}
+
+#yes{background:#ff4d88;color:white;}
+#no{background:#555;color:white;position:absolute;}
+
+#message{
+  display:none;
+  font-size:20px;
+  color:#d6006e;
+  margin-top:20px;
+  line-height:1.5;
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(-45deg);
+  animation:float linear infinite;
+}
+
+.heart:before,.heart:after{
+  content:"";
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+  position:absolute;
+}
+
+.heart:before{top:-10px;}
+.heart:after{left:10px;}
+
+@keyframes float{
+  from{transform:translateY(110vh) rotate(-45deg);}
+  to{transform:translateY(-120vh) rotate(-45deg);}
+}
+
+/* Teddy stickers */
+.teddy{
+  position:absolute;
+  font-size:28px;
+  animation:float linear infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="question"></h1>
+  <button id="yes">Yes bacchuu 💖</button>
+  <button id="no">No 😢</button>
+  <div id="message"></div>
+</div>
+
+<script>
+
+const CONFIG={
+  question:"Bacchuu ❤️ will you be my Valentine?",
+  yesMessage:"❤️ I knew you would say YES bacchuu! ❤️<br><br>i want to thankk u for always being with me i just want u to know i love u as deep as the specific ocean 💕",
+  heartsCount:20,
+  teddyCount:12
+};
+
+document.getElementById("question").innerHTML=CONFIG.question;
+
+const noBtn=document.getElementById("no");
+
+function moveNo(){
+  const x=Math.random()*(window.innerWidth-100);
+  const y=Math.random()*(window.innerHeight-60);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+document.getElementById("yes").onclick=function(){
+  document.getElementById("message").innerHTML=CONFIG.yesMessage;
+  document.getElementById("message").style.display="block";
+};
+
+// floating hearts
+for(let i=0;i<CONFIG.heartsCount;i++){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*6)+"s";
+  document.body.appendChild(heart);
+}
+
+// teddy bears
+for(let i=0;i<CONFIG.teddyCount;i++){
+  const teddy=document.createElement("div");
+  teddy.classList.add("teddy");
+  teddy.innerHTML="🧸";
+  teddy.style.left=Math.random()*100+"vw";
+  teddy.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(teddy);
+}
+
+</script>
+
+</body>
+</html>
